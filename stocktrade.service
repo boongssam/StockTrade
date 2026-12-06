@@ -1,0 +1,14 @@
+[Unit]
+Description=StockTrade telegram bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/StockTrade
+ExecStart=/usr/bin/python3 -u bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
