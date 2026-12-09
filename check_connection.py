@@ -24,7 +24,8 @@ def post(url, body, headers=None, timeout=10):
     req = urllib.request.Request(
         url,
         json.dumps(body).encode(),
-        {"Content-Type": "application/json;charset=UTF-8", **(headers or {})},
+        # 키움 보안장비가 파이썬 기본 User-Agent(Python-urllib)를 서버 IP에서 막아서 바꿔 보낸다
+        {"Content-Type": "application/json;charset=UTF-8", "User-Agent": "Mozilla/5.0", **(headers or {})},
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
